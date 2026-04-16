@@ -6,24 +6,24 @@ import pandas as pd
 # Load model
 # -----------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "..", "models", "heart", "heart_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "..", "models", "diabetes", "diabetes_model.pkl")
 
 model = joblib.load(MODEL_PATH)
 
-features = ['age', 'chol', 'trestbps', 'thalach', 'cp']
+# Change features as per your training model
+features = ['Glucose', 'BloodPressure', 'BMI', 'Age']
 
 
 # -----------------------------
 # Core prediction function
 # -----------------------------
-def predict_heart_risk(data):
+def predict_diabetes_risk(data):
 
     input_df = pd.DataFrame([[
-        data["age"],
-        data["chol"],
-        data["trestbps"],
-        data["thalach"],
-        data["cp"]
+        data["Glucose"],
+        data["BMI"],
+        data["Age"],
+        data["BloodPressure"]
     ]], columns=features)
 
     prob = model.predict_proba(input_df)[0][1]
