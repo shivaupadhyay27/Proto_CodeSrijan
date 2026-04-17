@@ -6,7 +6,7 @@ import pandas as pd
 # Load model
 # -----------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "..", "models", "diabetes", "diabetes_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "..", "models","diabetes_model.pkl")
 
 model = joblib.load(MODEL_PATH)
 
